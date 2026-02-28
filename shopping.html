@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        input {
+            padding: 8px;
+            width: 200px;
+        }
+
+        button {
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            margin: 10px;
+            font-size: 18px;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+
+        .delete-btn {
+            margin-left: 10px;
+            color: red;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>🛒 Shopping List</h2>
+
+    <input type="text" id="itemInput" placeholder="Enter item">
+    <button onclick="addItem()">Add</button>
+
+    <ul id="shoppingList"></ul>
+
+    <script>
+        function addItem() {
+            const input = document.getElementById("itemInput");
+            const itemText = input.value.trim();
+
+            if (itemText === "") return;
+
+            const li = document.createElement("li");
+            li.textContent = itemText;
+
+            // Mark as completed when clicked
+            li.onclick = function() {
+                li.classList.toggle("completed");
+            };
+
+            // Delete button
+            const deleteBtn = document.createElement("span");
+            deleteBtn.textContent = " ❌";
+            deleteBtn.className = "delete-btn";
+            deleteBtn.onclick = function(event) {
+                event.stopPropagation();
+                li.remove();
+            };
+
+            li.appendChild(deleteBtn);
+
+            document.getElementById("shoppingList").appendChild(li);
+            input.value = "";
+        }
+    </script>
+
+</body>
+</html>
